@@ -9,6 +9,37 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get idleMonitor => 'Pause when idle';
+
+  @override
+  String get idleLimit => 'Pause after';
+
+  @override
+  String get idleElapsed => 'Idle time';
+
+  @override
+  String get idlePause => 'Pause traffic';
+
+  @override
+  String get idlePaused => 'Traffic paused';
+
+  @override
+  String get idleResume => 'Resume';
+
+  @override
+  String get idleStay => 'Stay paused';
+
+  @override
+  String get idleWelcome => 'You’re back. Resume proxy traffic?';
+
+  @override
+  String get idleNotice =>
+      'Pausing keeps listeners active and blocks new connections. Google sites require a proxy even in Direct mode.';
+
+  @override
+  String get idleUnavailable => 'Idle time unavailable';
+
+  @override
   String get rule => 'Rule';
 
   @override

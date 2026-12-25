@@ -9,6 +9,37 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get idleMonitor => 'Пауза при бездействии';
+
+  @override
+  String get idleLimit => 'Пауза через';
+
+  @override
+  String get idleElapsed => 'Время бездействия';
+
+  @override
+  String get idlePause => 'Приостановить трафик';
+
+  @override
+  String get idlePaused => 'Трафик приостановлен';
+
+  @override
+  String get idleResume => 'Возобновить';
+
+  @override
+  String get idleStay => 'Оставить на паузе';
+
+  @override
+  String get idleWelcome => 'Обнаружена активность. Возобновить работу прокси?';
+
+  @override
+  String get idleNotice =>
+      'Во время паузы порты остаются открытыми, а новые подключения блокируются. Сайтам Google нужен прокси даже в прямом режиме.';
+
+  @override
+  String get idleUnavailable => 'Время бездействия недоступно';
+
+  @override
   String get rule => 'Правило';
 
   @override

@@ -36,6 +36,8 @@ _AppSettingProps _$AppSettingPropsFromJson(
   autoLaunch: json['autoLaunch'] as bool? ?? false,
   silentLaunch: json['silentLaunch'] as bool? ?? false,
   autoRun: json['autoRun'] as bool? ?? false,
+  idleMonitor: json['idleMonitor'] as bool? ?? false,
+  idleSeconds: (json['idleSeconds'] as num?)?.toInt() ?? 1200,
   openLogs: json['openLogs'] as bool? ?? false,
   closeConnections: json['closeConnections'] as bool? ?? true,
   delayTestTimeout:
@@ -127,6 +129,8 @@ Map<String, dynamic> _$AppSettingPropsToJson(_AppSettingProps instance) =>
       'autoLaunch': instance.autoLaunch,
       'silentLaunch': instance.silentLaunch,
       'autoRun': instance.autoRun,
+      'idleMonitor': instance.idleMonitor,
+      'idleSeconds': instance.idleSeconds,
       'openLogs': instance.openLogs,
       'closeConnections': instance.closeConnections,
       'delayTestTimeout': instance.delayTestTimeout,

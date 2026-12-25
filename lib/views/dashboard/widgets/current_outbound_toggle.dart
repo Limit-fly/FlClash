@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' show clampDouble, lerpDouble;
 
 import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/manager/idle_control.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/views/dashboard/style.dart';
@@ -60,7 +61,11 @@ class _StartPressState extends ConsumerState<_StartPress> {
     final requested =
         ref.watch(androidServiceViewProvider.select((s) => s.last?.wanted)) ??
         widget.running;
-    final tooltip = widget.suspended
+    final tooltip =
+        system.isWindows &&
+            ref.watch(idleControlProvider.select((s) => s.paused))
+        ? appLocalizations.idleResume
+        : widget.suspended
         ? appLocalizations.suspended
         : requested
         ? appLocalizations.stop

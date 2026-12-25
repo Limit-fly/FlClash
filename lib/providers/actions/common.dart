@@ -17,6 +17,10 @@ class CommonAction extends _$CommonAction {
   }
 
   void toggleRunning() {
+    if (system.isWindows && ref.read(idleControlProvider).paused) {
+      unawaited(ref.read(idleControlProvider.notifier).change(false));
+      return;
+    }
     final running = !ref.read(isStartProvider);
     if (!ref.read(isDeveloperBuildProvider) && _core.androidService != null) {
       final view = ref.read(androidServiceViewProvider);

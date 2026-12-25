@@ -9,6 +9,36 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get idleMonitor => '空闲时自动暂停';
+
+  @override
+  String get idleLimit => '空闲时长';
+
+  @override
+  String get idleElapsed => '当前空闲';
+
+  @override
+  String get idlePause => '暂停流量';
+
+  @override
+  String get idlePaused => '流量已暂停';
+
+  @override
+  String get idleResume => '恢复代理';
+
+  @override
+  String get idleStay => '保持暂停';
+
+  @override
+  String get idleWelcome => '检测到键盘或鼠标操作，是否恢复代理？';
+
+  @override
+  String get idleNotice => '暂停时保持监听，拒绝新连接。即使在直连模式下，已识别的 Google 网站也必须通过代理访问。';
+
+  @override
+  String get idleUnavailable => '无法读取空闲时间';
+
+  @override
   String get rule => '规则';
 
   @override

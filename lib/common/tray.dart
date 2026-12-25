@@ -1,4 +1,5 @@
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/manager/idle_control.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:flutter/foundation.dart' show VoidCallback, visibleForTesting;
@@ -165,7 +166,10 @@ class AppTray implements TrayPort {
     return [
       showItem,
       TrayMenuCheckbox(
-        label: trayState.isStart
+        label:
+            isWindows && trayState.isStart && read(idleControlProvider).paused
+            ? appLocalizations.idleResume
+            : trayState.isStart
             ? appLocalizations.stop
             : appLocalizations.start,
         checked: false,

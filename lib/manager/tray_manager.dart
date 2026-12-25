@@ -4,6 +4,7 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/common/tray.dart';
 import 'package:fl_clash/common/window.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/manager/idle_control.dart';
 import 'package:fl_clash/providers/action.dart';
 import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/state.dart';
@@ -29,6 +30,12 @@ class _TrayManagerState extends ConsumerState<TrayManager> {
   void initState() {
     super.initState();
     _subscription = Tray.instance.events.listen(_handleTrayEvent);
+    if (system.isWindows) {
+      ref.listenManual(
+        idleControlProvider.select((s) => s.paused),
+        (_, _) => _requestUpdate(),
+      );
+    }
     ref.listenManual(trayStateProvider, (_, _) => _requestUpdate());
     ref.listenManual(loadedLocaleProvider, (prev, next) {
       if (prev != null) {

@@ -1,5 +1,6 @@
 #[cfg(any(target_os = "linux", target_os = "macos", test))]
 mod command;
+mod google;
 #[cfg(any(target_os = "linux", all(test, unix)))]
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 mod linux;
@@ -57,7 +58,7 @@ fn target<'a>(
         Some(script) => {
             let script = script.replace(PAC_PORT_PLACEHOLDER, &port.to_string());
             Target::Pac {
-                url: platform::serve_pac(script)?,
+                url: platform::serve_pac(google::pac(&script, port))?,
             }
         }
     })
@@ -65,7 +66,8 @@ fn target<'a>(
 
 #[cfg(not(target_os = "linux"))]
 pub fn start(port: u32, bypass_domain: &[String], pac_script: Option<&str>) -> bool {
-    target(port, bypass_domain, pac_script).is_some_and(|target| platform::start(&target))
+    let bypass = google::filter(bypass_domain);
+    target(port, &bypass, pac_script).is_some_and(|target| platform::start(&target))
 }
 
 #[cfg(not(target_os = "linux"))]
@@ -89,7 +91,8 @@ pub fn plan_start(
     bypass_domain: &[String],
     pac_script: Option<&str>,
 ) -> Option<Vec<ProxyCommand>> {
-    linux::start_plan(&target(port, bypass_domain, pac_script)?)
+    let bypass = google::filter(bypass_domain);
+    linux::start_plan(&target(port, &bypass, pac_script)?)
 }
 
 #[cfg(target_os = "linux")]

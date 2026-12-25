@@ -99,6 +99,7 @@ final Map<String, _Call> _calls = {
   ),
   'config.patch': (api) => api.patchConfig(
     const ConfigPatch(
+      idlePaused: true,
       tun: TunPatchArg(enable: true, device: 'd', autoRoute: true),
       allowLan: true,
       mixedPort: 7890,

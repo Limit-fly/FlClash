@@ -105,6 +105,66 @@ abstract class AppLocalizations {
     Locale('zh'),
   ];
 
+  /// No description provided for @idleMonitor.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause when idle'**
+  String get idleMonitor;
+
+  /// No description provided for @idleLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause after'**
+  String get idleLimit;
+
+  /// No description provided for @idleElapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Idle time'**
+  String get idleElapsed;
+
+  /// No description provided for @idlePause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause traffic'**
+  String get idlePause;
+
+  /// No description provided for @idlePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic paused'**
+  String get idlePaused;
+
+  /// No description provided for @idleResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get idleResume;
+
+  /// No description provided for @idleStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay paused'**
+  String get idleStay;
+
+  /// No description provided for @idleWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re back. Resume proxy traffic?'**
+  String get idleWelcome;
+
+  /// No description provided for @idleNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pausing keeps listeners active and blocks new connections. Google sites require a proxy even in Direct mode.'**
+  String get idleNotice;
+
+  /// No description provided for @idleUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Idle time unavailable'**
+  String get idleUnavailable;
+
   /// No description provided for @rule.
   ///
   /// In en, this message translates to:

@@ -5,6 +5,7 @@ import 'package:fl_clash/l10n/l10n.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/mitm.dart';
 import 'package:fl_clash/providers/providers.dart';
+import 'package:fl_clash/views/config/idle.dart';
 import 'package:fl_clash/views/config/on_demand.dart';
 import 'package:fl_clash/views/config/override.dart';
 import 'package:fl_clash/views/config/user_agents.dart';
@@ -427,6 +428,17 @@ class GeneralView extends ConsumerWidget {
             items: _startupItems(appLocalizations),
             footer: appLocalizations.autoRunDesc,
           ),
+          if (system.isWindows)
+            generateSection(
+              title: 'FlClash Control',
+              items: const [
+                IdleMonitorItem(),
+                IdleLimitItem(),
+                IdleCustomItem(),
+                IdleControlItem(),
+              ],
+              footer: appLocalizations.idleNotice,
+            ),
           generateSection(
             title: appLocalizations.requests,
             items: _requestItems(),

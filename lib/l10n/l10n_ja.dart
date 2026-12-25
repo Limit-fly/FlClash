@@ -9,6 +9,37 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String get idleMonitor => 'アイドル時に自動停止';
+
+  @override
+  String get idleLimit => '停止までの時間';
+
+  @override
+  String get idleElapsed => 'アイドル時間';
+
+  @override
+  String get idlePause => '通信を一時停止';
+
+  @override
+  String get idlePaused => '通信は一時停止中';
+
+  @override
+  String get idleResume => '再開';
+
+  @override
+  String get idleStay => '停止を続ける';
+
+  @override
+  String get idleWelcome => '操作を検出しました。プロキシを再開しますか？';
+
+  @override
+  String get idleNotice =>
+      '停止中は待ち受けを維持し、新規接続を拒否します。直接接続モードでも Google サイトにはプロキシが必要です。';
+
+  @override
+  String get idleUnavailable => 'アイドル時間を取得できません';
+
+  @override
   String get rule => 'ルール';
 
   @override

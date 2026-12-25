@@ -7,6 +7,7 @@ import 'package:clock/clock.dart' show clock;
 import 'package:dio/dio.dart' show CancelToken, DioException;
 import 'package:fl_clash/core/desktop/privilege.dart';
 import 'package:fl_clash/database/backup.dart';
+import 'package:fl_clash/manager/idle_control.dart';
 import 'package:fl_clash/models/custom_profile_import.dart';
 import 'package:fl_clash/models/custom_proxy_names.dart';
 import 'package:fl_clash/providers/app_data.dart';

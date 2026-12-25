@@ -9,6 +9,37 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get idleMonitor => 'Pausar por inactividad';
+
+  @override
+  String get idleLimit => 'Pausar después de';
+
+  @override
+  String get idleElapsed => 'Inactividad';
+
+  @override
+  String get idlePause => 'Pausar tráfico';
+
+  @override
+  String get idlePaused => 'Tráfico pausado';
+
+  @override
+  String get idleResume => 'Reanudar';
+
+  @override
+  String get idleStay => 'Seguir en pausa';
+
+  @override
+  String get idleWelcome => 'Se detectó actividad. ¿Reanudar el proxy?';
+
+  @override
+  String get idleNotice =>
+      'La pausa mantiene los puertos abiertos y bloquea nuevas conexiones. Google requiere un proxy incluso en modo directo.';
+
+  @override
+  String get idleUnavailable => 'Tiempo de inactividad no disponible';
+
+  @override
   String get rule => 'Regla';
 
   @override

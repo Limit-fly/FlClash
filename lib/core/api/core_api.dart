@@ -108,6 +108,7 @@ final class HostSettings {
 
 /// A field left null keeps the value in force.
 final class ConfigPatch {
+  final bool? idlePaused;
   final TunPatchArg? tun;
   final bool? allowLan;
   final int? mixedPort;
@@ -125,6 +126,7 @@ final class ConfigPatch {
   final CoreOptionsArg? options;
 
   const ConfigPatch({
+    this.idlePaused,
     this.tun,
     this.allowLan,
     this.mixedPort,
@@ -143,6 +145,7 @@ final class ConfigPatch {
   });
 
   JsonMap toJson() => {
+    'idlePaused': ?idlePaused,
     'tun': ?tun?.toJson(),
     'allowLan': ?allowLan,
     'mixedPort': ?mixedPort,

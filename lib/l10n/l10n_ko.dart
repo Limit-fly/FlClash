@@ -9,6 +9,37 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
+  String get idleMonitor => '유휴 시 자동 일시 정지';
+
+  @override
+  String get idleLimit => '일시 정지 대기 시간';
+
+  @override
+  String get idleElapsed => '유휴 시간';
+
+  @override
+  String get idlePause => '트래픽 일시 정지';
+
+  @override
+  String get idlePaused => '트래픽 일시 정지됨';
+
+  @override
+  String get idleResume => '프록시 재개';
+
+  @override
+  String get idleStay => '정지 유지';
+
+  @override
+  String get idleWelcome => '입력이 감지되었습니다. 프록시를 재개할까요?';
+
+  @override
+  String get idleNotice =>
+      '일시 정지 중에는 수신 포트를 유지하고 새 연결을 차단합니다. 직접 연결 모드에서도 Google 사이트는 프록시가 필요합니다.';
+
+  @override
+  String get idleUnavailable => '유휴 시간 확인 불가';
+
+  @override
   String get rule => '규칙';
 
   @override

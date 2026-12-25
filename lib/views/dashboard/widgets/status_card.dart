@@ -1,5 +1,6 @@
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/manager/idle_control.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/views/dashboard/layout.dart';
@@ -64,7 +65,11 @@ class StatusCard extends ConsumerWidget {
       appSettingProvider.select((state) => state.statusCardExitAddress),
     );
     final running = ref.watch(isStartProvider);
-    final suspended = running && ref.watch(servicePausedProvider);
+    final suspended =
+        running &&
+        (ref.watch(servicePausedProvider) ||
+            (system.isWindows &&
+                ref.watch(idleControlProvider.select((s) => s.paused))));
     final active =
         ref.watch(
           androidServiceViewProvider.select(
