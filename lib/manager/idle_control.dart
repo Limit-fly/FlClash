@@ -1,43 +1,15 @@
 import 'dart:async';
-import 'dart:ffi';
 
-import 'package:ffi/ffi.dart';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/common/idle.dart';
 import 'package:fl_clash/common/window.dart';
+import 'package:fl_clash/common/windows_idle.dart';
 import 'package:fl_clash/core/core.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-final class _LastInput extends Struct {
-  @Uint32()
-  external int size;
-
-  @Uint32()
-  external int stamp;
-}
-
-final _lastInput = DynamicLibrary.open('user32.dll')
-    .lookupFunction<
-      Int32 Function(Pointer<_LastInput>),
-      int Function(Pointer<_LastInput>)
-    >('GetLastInputInfo');
-final _ticks = DynamicLibrary.open(
-  'kernel32.dll',
-).lookupFunction<Uint32 Function(), int Function()>('GetTickCount');
-
-({int stamp, int milliseconds})? _sample() => using((arena) {
-  final input = arena<_LastInput>();
-  input.ref.size = sizeOf<_LastInput>();
-  if (_lastInput(input) == 0) return null;
-  final stamp = input.ref.stamp;
-  final milliseconds = (_ticks() - stamp) & 0xffffffff;
-  if (milliseconds > 0x7fffffff) return null;
-  return (stamp: stamp, milliseconds: milliseconds);
-});
 
 typedef IdleStatus = ({bool paused, bool busy, int? seconds});
 
@@ -47,6 +19,7 @@ final idleControlProvider = NotifierProvider<IdleControl, IdleStatus>(
 
 class IdleControl extends Notifier<IdleStatus> {
   final _monitor = IdleMonitor();
+  final _clock = WindowsIdleClock();
   Timer? _timer;
   int _revision = 0;
   bool _asking = false;
@@ -91,16 +64,17 @@ class IdleControl extends Notifier<IdleStatus> {
   }
 
   void _tick() {
-    if (_asking || state.busy || !_active) return;
-    final input = _sample();
+    if (_asking || state.busy) return;
+    final input = _clock.read();
     final seconds = input == null ? null : input.milliseconds ~/ 1000;
     if (seconds != state.seconds) {
       state = (paused: state.paused, busy: false, seconds: seconds);
     }
-    if (input == null) return;
+    if (input == null || !_active) return;
     final action = _monitor.sample(
       stamp: input.stamp,
       milliseconds: input.milliseconds,
+      locked: input.locked,
       limit: ref.read(appSettingProvider).idleSeconds,
       paused: state.paused,
     );

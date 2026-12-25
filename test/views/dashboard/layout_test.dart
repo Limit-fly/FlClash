@@ -1,5 +1,6 @@
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/manager/idle_control.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
@@ -16,6 +17,13 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/glyph_finders.dart';
 import '../../helpers/test_app.dart';
 import '../../helpers/test_profiles.dart';
+
+class _IdlePreview extends IdleControl {
+  @override
+  IdleStatus build() => (paused: false, busy: false, seconds: 65);
+
+  void tick() => state = (paused: false, busy: false, seconds: 66);
+}
 
 void main() {
   test('the window picks the density', () {
@@ -42,6 +50,7 @@ void main() {
     container = ProviderContainer(
       overrides: [
         initProvider.overrideWithBuild((_, _) => true),
+        idleControlProvider.overrideWith(_IdlePreview.new),
         profilesProvider.overrideWith(TestProfiles.new),
       ],
     );
@@ -97,6 +106,36 @@ void main() {
       .state<ScrollableState>(find.byType(Scrollable).first)
       .position
       .maxScrollExtent;
+
+  testWidgets('Windows dashboard shows live idle time only while monitoring', (
+    tester,
+  ) async {
+    await pumpDashboard(
+      tester,
+      const Size(1260, 840),
+      platform: SupportPlatform.Windows,
+    );
+    expect(find.byType(DashboardIdleTitle), findsNothing);
+    final settings = container.read(appSettingProvider.notifier);
+    settings.update((v) => v.copyWith(idleMonitor: true));
+    await tester.pump();
+    expect(find.textContaining('00:01:05 / 00:20:00'), findsOneWidget);
+    (container.read(idleControlProvider.notifier) as _IdlePreview).tick();
+    await tester.pump();
+    expect(find.textContaining('00:01:06'), findsOneWidget);
+    await pumpDashboard(
+      tester,
+      const Size(425, 700),
+      platform: SupportPlatform.Windows,
+    );
+    await tester.pump();
+    expect(find.textContaining('00:01:06'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    settings.update((v) => v.copyWith(idleMonitor: false));
+    await tester.pump();
+    expect(find.byType(DashboardIdleTitle), findsNothing);
+    await teardown(tester);
+  });
 
   testWidgets('the desktop fills the window with four rows, the controls '
       'under the exit', (tester) async {

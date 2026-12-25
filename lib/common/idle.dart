@@ -23,8 +23,10 @@ enum IdleAction { pause, ask }
 class IdleMonitor {
   int? _attempt;
   int? _pending;
+  bool _locked = false;
 
   void reset() {
+    _locked = false;
     _attempt = null;
     _pending = null;
   }
@@ -36,10 +38,15 @@ class IdleMonitor {
     required int milliseconds,
     required int limit,
     required bool paused,
+    bool locked = false,
   }) {
     if (milliseconds < 0 || milliseconds > 0x7fffffff) return null;
+    final unlocked = _locked && !locked;
+    _locked = locked;
     if (paused) {
-      if (_pending != null && stamp != _pending && milliseconds < 5000) {
+      if (!locked &&
+          _pending != null &&
+          (unlocked || (stamp != _pending && milliseconds < 5000))) {
         _pending = null;
         return IdleAction.ask;
       }

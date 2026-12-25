@@ -8,6 +8,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../helpers/fake_desktop_window.dart';
 import '../helpers/glyph_finders.dart';
@@ -53,6 +54,12 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
+    globalState.packageInfo = PackageInfo(
+      appName: 'FlClash',
+      packageName: 'fl_clash',
+      version: '0.9.7',
+      buildNumber: '1',
+    );
     loadAppLocalizations(const Locale('en'));
   });
 

@@ -31,6 +31,16 @@ void main() {
     expect(find.byType(Banner), findsNothing);
   });
 
+  testWidgets('pre keeps its update channel without a corner banner', (
+    tester,
+  ) async {
+    globalState.appEnv = 'pre';
+    addTearDown(() => globalState.appEnv = 'stable');
+    await pump(tester, developerBuild: false);
+    expect(find.byType(Banner), findsNothing);
+    expect(globalState.isPre, isTrue);
+  });
+
   testWidgets('a Developer build is bannered on any channel', (tester) async {
     await pump(tester, developerBuild: true);
 

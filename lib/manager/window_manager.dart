@@ -6,6 +6,7 @@ import 'package:fl_clash/common/launch.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/config.dart';
 import 'package:fl_clash/providers/providers.dart';
+import 'package:fl_clash/state.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/ui/ui.dart';
 import 'package:flutter/foundation.dart' show ValueListenable;
@@ -498,7 +499,26 @@ class _WindowHeaderState extends ConsumerState<WindowHeader> {
       onActionsWidthChanged: desktopWindow.setCaptionButtonsWidth,
       // `native` answers title-bar double clicks on macOS by the system setting.
       onDoubleTap: system.isMacOS ? null : caption.toggleMaximized,
-      title: system.isMacOS
+      title: system.isWindows
+          ? Padding(
+              padding: EdgeInsets.only(
+                left: 14,
+                right: kHeaderHeight + 3 * captionButtonWidth + 8,
+              ),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  '${appTitle(developerBuild: ref.watch(isDeveloperBuildProvider))}  '
+                  '${installedVersionLabel(globalState.packageInfo.version)}',
+                  style: AppTextStyle.footnote
+                      .of(context, emphasized: true)
+                      .copyWith(color: context.colorScheme.onSurfaceVariant),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            )
+          : system.isMacOS
           ? Text(appTitle(developerBuild: ref.watch(isDeveloperBuildProvider)))
           : null,
       actions: system.isMacOS

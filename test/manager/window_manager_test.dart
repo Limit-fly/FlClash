@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:prism_ui/prism_ui.dart';
 import 'package:native/window.dart'
     show WindowEvent, WindowListener, desktopWindow;
@@ -103,6 +104,12 @@ void main() {
 
   setUpAll(() async {
     loadAppLocalizations(const Locale('en'));
+    globalState.packageInfo = PackageInfo(
+      appName: 'FlClash',
+      packageName: 'fl_clash',
+      version: '0.9.7',
+      buildNumber: '1',
+    );
   });
 
   setUp(() {
@@ -545,6 +552,15 @@ void main() {
       );
       await tester.pump();
 
+      if (Platform.isWindows) {
+        final title = find.text('FlClash  v0.9.7');
+        expect(title, findsOneWidget);
+        expect(tester.getTopLeft(title).dx, 14);
+        expect(
+          tester.getTopRight(title).dx,
+          lessThan(tester.getTopLeft(find.byType(WindowHeaderActions)).dx),
+        );
+      }
       final width = tester.getSize(find.byType(WindowHeaderActions)).width;
       expect(
         fakeWindow.calls

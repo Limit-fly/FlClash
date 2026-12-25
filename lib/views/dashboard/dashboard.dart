@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/common/idle.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/manager/idle_control.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
@@ -38,6 +40,55 @@ enum _Layout {
       return phone;
     }
     return dashboardColumnsOf(size.width) == _gridColumns ? grid : flow;
+  }
+}
+
+class DashboardIdleTitle extends ConsumerWidget {
+  const DashboardIdleTitle({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.appLocalizations;
+    final seconds = ref.watch(idleControlProvider.select((s) => s.seconds));
+    final limit = ref.watch(appSettingProvider.select((s) => s.idleSeconds));
+    final elapsed = seconds == null ? '--:--:--' : idleDuration(seconds);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width =
+            constraints.maxWidth / MediaQuery.textScalerOf(context).scale(1);
+        final showLimit = width >= 370;
+        final label = width >= 275 ? '${l.idleElapsed}  ' : '';
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                l.dashboard,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Flexible(
+              flex: 2,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  '$label$elapsed${showLimit ? ' / ${idleDuration(limit.clamp(1, 86400))}' : ''}',
+                  semanticsLabel: seconds == null
+                      ? l.idleUnavailable
+                      : '${l.idleElapsed} $elapsed, ${l.idleLimit} ${idleDuration(limit)}',
+                  style: AppTextStyle.subheadline
+                      .of(context)
+                      .toTabular
+                      .copyWith(color: context.colorScheme.onSurfaceVariant),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 }
 
@@ -93,6 +144,11 @@ class _DashboardViewState extends ConsumerState<DashboardView> {
     return Scaffold(
       backgroundColor: DashboardColors.of(context).page,
       title: appLocalizations.dashboard,
+      titleWidget:
+          platform == SupportPlatform.Windows &&
+              ref.watch(appSettingProvider.select((s) => s.idleMonitor))
+          ? const DashboardIdleTitle()
+          : null,
       statusActions: [if (!editing) const LiveStatusButton()],
       confirmationAction: editing
           ? IconButtonData(
