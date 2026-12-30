@@ -6,6 +6,7 @@ import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/manager/idle_control.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
+import 'package:fl_clash/views/config/idle.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/rendering.dart';
@@ -20,6 +21,7 @@ import 'slot_sheet.dart';
 import 'status_settings.dart';
 import 'style.dart';
 import 'widget_registry.dart';
+import 'widgets/card.dart';
 import 'widgets/widgets.dart';
 
 const _maxColumnWidth = 440.0;
@@ -40,6 +42,66 @@ enum _Layout {
       return phone;
     }
     return dashboardColumnsOf(size.width) == _gridColumns ? grid : flow;
+  }
+}
+
+class DashboardIdleSwitch extends ConsumerWidget {
+  const DashboardIdleSwitch({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final label = context.appLocalizations.idleMonitor;
+    final enabled = ref.watch(appSettingProvider.select((s) => s.idleMonitor));
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 10,
+      children: [
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 160),
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyle.subheadline.of(context),
+          ),
+        ),
+        DashboardSwitch(
+          value: enabled,
+          semanticLabel: label,
+          onChanged: (value) => ref
+              .read(appSettingProvider.notifier)
+              .update((s) => s.copyWith(idleMonitor: value)),
+        ),
+      ],
+    );
+  }
+}
+
+class DashboardIdleSheet extends StatelessWidget {
+  const DashboardIdleSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.appLocalizations;
+    return Scaffold(
+      title: l.idleMonitor,
+      backgroundColor: DashboardColors.of(context).page,
+      body: SectionsView(
+        shrinkWrap: true,
+        bottom: 16,
+        children: [
+          generateSection(
+            items: const [
+              IdleMonitorItem(),
+              IdleLimitItem(),
+              IdleCustomItem(),
+              IdleControlItem(),
+            ],
+            footer: l.idleNotice,
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -149,7 +211,13 @@ class _DashboardViewState extends ConsumerState<DashboardView> {
               ref.watch(appSettingProvider.select((s) => s.idleMonitor))
           ? const DashboardIdleTitle()
           : null,
-      statusActions: [if (!editing) const LiveStatusButton()],
+      statusActions: [
+        if (!editing &&
+            platform == SupportPlatform.Windows &&
+            size.width >= 820)
+          const DashboardIdleSwitch(),
+        if (!editing) const LiveStatusButton(),
+      ],
       confirmationAction: editing
           ? IconButtonData(
               glyph: AppGlyphs.check,
@@ -158,6 +226,13 @@ class _DashboardViewState extends ConsumerState<DashboardView> {
             )
           : null,
       iconActions: [
+        if (!editing && platform == SupportPlatform.Windows)
+          IconButtonData(
+            glyph: AppGlyphs.clock,
+            tooltip: appLocalizations.idleMonitor,
+            onPressed: () =>
+                showDashboardEditorSheet(context, const DashboardIdleSheet()),
+          ),
         if (!editing)
           IconButtonData(
             glyph: AppGlyphs.edit,

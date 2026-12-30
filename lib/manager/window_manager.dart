@@ -508,7 +508,7 @@ class _WindowHeaderState extends ConsumerState<WindowHeader> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  '${appTitle(developerBuild: ref.watch(isDeveloperBuildProvider))}  '
+                  '${ref.watch(isDeveloperBuildProvider) ? appTitle(developerBuild: true) : "FIClashSuper"}  '
                   '${installedVersionLabel(globalState.packageInfo.version)}',
                   style: AppTextStyle.footnote
                       .of(context, emphasized: true)

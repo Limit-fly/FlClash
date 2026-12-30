@@ -17,7 +17,11 @@ A multi-platform proxy client based on the Concord core. Simple to use, open sou
 
 </div>
 
-## Windows idle controls and Google routing in this branch
+## FIClashSuper for Windows
+
+Run FIClashSuper.exe. The dashboard clock opens the idle controls, including presets, a custom duration and manual pause or resume. Wide windows also show the monitor switch.
+
+Steam store, community, Workshop, content and update hosts in [the list](concord/crates/tunnel/src/steam.txt) go direct through desktop proxy exceptions, PAC and the core (SteamDirect). The core gives Google protection precedence over Steam. System exceptions bypass core idle blocking unless traffic is also captured by TUN. Bare IP addresses without a recognizable hostname and new domains may follow ordinary rules.
 
 The release links above point to upstream builds. Check out the matching submodules with `git submodule update --init --recursive` before building this branch. See the [Chinese guide](README_zh_CN.md) for details.
 

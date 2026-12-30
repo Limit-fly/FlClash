@@ -1,4 +1,5 @@
 const DOMAINS: &str = include_str!("../../../../../concord/crates/tunnel/src/google/domains.txt");
+const STEAM: &str = include_str!("../../../../../concord/crates/tunnel/src/steam.txt");
 const DNS: [&str; 4] = [
     "8.8.8.8",
     "8.8.4.4",
@@ -48,26 +49,43 @@ fn overlaps(entry: &str) -> bool {
 }
 
 pub(super) fn filter(entries: &[String]) -> Vec<String> {
-    entries
+    let mut bypass: Vec<_> = entries
         .iter()
         .filter(|entry| !entry.split([';', ',']).any(overlaps))
         .cloned()
-        .collect()
+        .collect();
+    for domain in STEAM.lines() {
+        if let Some(exact) = domain.strip_prefix("full:") {
+            bypass.push(exact.to_owned());
+        } else {
+            bypass.push(domain.to_owned());
+            bypass.push(format!("*.{domain}"));
+        }
+    }
+    bypass
 }
 
 pub(super) fn pac(script: &str, port: u16) -> String {
     let domains = DOMAINS.lines().chain(DNS).collect::<Vec<_>>().join(" ");
+    let steam = STEAM.lines().collect::<Vec<_>>().join(" ");
     format!(
         r#"{script}
 ;FindProxyForURL = (function(original) {{
   var sites = {{}}, names = "{domains}".split(" ");
   for (var i = 0; i < names.length; i++) sites[names[i]] = true;
+  var direct = {{}}, steam = "{steam}".split(" ");
+  for (var j = 0; j < steam.length; j++) direct[steam[j]] = true;
   return function(url, host) {{
     var name = host.toLowerCase().replace(/^\[|\]$|\.+$/g, "");
+    var bypass = direct["full:" + name] === true;
     for (;;) {{
       if (sites[name] === true) return "PROXY 127.0.0.1:{port}";
+      if (direct[name] === true) bypass = true;
       var dot = name.indexOf(".");
-      if (dot < 0) return original(url, host);
+      if (dot < 0) {{
+        if (bypass) return "DIRECT";
+        return original(url, host);
+      }}
       name = name.substring(dot + 1);
     }}
   }};
@@ -105,7 +123,20 @@ mod tests {
         ] {
             assert!(!overlaps(name), "{name}");
         }
-        assert!(filter(&["example.com;*.google.com".into()]).is_empty());
+        let entries = filter(&["example.com;*.google.com".into(), "intranet.test".into()]);
+        for name in [
+            "intranet.test",
+            "steamcommunity.com",
+            "*.steampowered.com",
+            "steamcdn-a.akamaihd.net",
+        ] {
+            assert!(entries.iter().any(|e| e == name));
+        }
+        assert!(
+            !entries
+                .iter()
+                .any(|e| e.contains("google.com") || e == "*.akamaihd.net")
+        );
     }
 
     #[test]

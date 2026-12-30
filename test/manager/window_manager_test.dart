@@ -553,7 +553,7 @@ void main() {
       await tester.pump();
 
       if (Platform.isWindows) {
-        final title = find.text('FlClash  v0.9.7');
+        final title = find.text('FIClashSuper  v0.9.7');
         expect(title, findsOneWidget);
         expect(tester.getTopLeft(title).dx, 14);
         expect(

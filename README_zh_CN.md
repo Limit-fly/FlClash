@@ -24,7 +24,11 @@
   </picture>
 </p>
 
-## 本分支的 Windows 空闲控制与 Google 路由
+## Windows 版 FIClashSuper
+
+运行 FIClashSuper.exe。点击仪表盘的时钟即可设置空闲监控、调整暂停时长、手动暂停或恢复。宽窗口还会直接显示监控开关。
+
+[Steam 清单](concord/crates/tunnel/src/steam.txt)覆盖商店、社区、创意工坊、下载和更新。桌面系统代理和 PAC 将这些域名列为直连例外。进入内核的请求在各模式下均优先直连，显示为 SteamDirect。若同时识别到 Google 特征，优先执行 Google 保护。仅使用系统代理时，例外流量绕过内核，不受内核空闲暂停阻断。启用 TUN 后，内核仍可阻断被接管的流量。未识别出域名的纯 IP 流量和新增域名可能按普通规则处理。
 
 上方发布包来自上游。使用本分支需一并检出匹配的 Concord 内核，再从源码构建。构建前运行 `git submodule update --init --recursive`。
 

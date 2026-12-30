@@ -117,7 +117,14 @@ void main() {
     );
     expect(find.byType(DashboardIdleTitle), findsNothing);
     final settings = container.read(appSettingProvider.notifier);
-    settings.update((v) => v.copyWith(idleMonitor: true));
+    expect(find.byType(DashboardIdleSwitch), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(DashboardIdleSwitch),
+        matching: find.byType(DashboardSwitch),
+      ),
+    );
+
     await tester.pump();
     expect(find.textContaining('00:01:05 / 00:20:00'), findsOneWidget);
     (container.read(idleControlProvider.notifier) as _IdlePreview).tick();
@@ -131,6 +138,14 @@ void main() {
     await tester.pump();
     expect(find.textContaining('00:01:06'), findsOneWidget);
     expect(tester.takeException(), isNull);
+    expect(find.byType(DashboardIdleSwitch), findsNothing);
+    await tester.tap(find.byGlyph(AppGlyphs.clock).first);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(DashboardIdleSheet), findsOneWidget);
+    Navigator.of(tester.element(find.byType(DashboardIdleSheet))).pop();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
     settings.update((v) => v.copyWith(idleMonitor: false));
     await tester.pump();
     expect(find.byType(DashboardIdleTitle), findsNothing);
